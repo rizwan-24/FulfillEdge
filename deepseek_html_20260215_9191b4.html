@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>FulfillEdge – Global Fulfillment</title>
+  
+  <!-- Tailwind + fonts + AOS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet"/>
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    .heading { font-family: 'Space Grotesk', sans-serif; }
+    /* hero background – Pexels warehouse image (stable) */
+    .hero-bg {
+      background: linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.65)),
+                  url('https://images.pexels.com/photos/4391470/pexels-photo-4391470.jpeg?auto=compress&cs=tinysrgb&w=1920') center/cover fixed;
+    }
+    .card-hover {
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 30px -10px rgba(0,0,0,0.2);
+    }
+    .pulse-btn {
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.03); }
+    }
+    /* modal overlay */
+    #quoteModal.active {
+      display: flex;
+    }
+  </style>
+</head>
+<body class="bg-gray-50 text-gray-900">
+
+  <!-- Navbar -->
+  <nav class="fixed top-0 w-full bg-white/95 backdrop-blur-md z-50 shadow-sm">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 bg-orange-600 rounded-xl flex items-center justify-center text-white text-2xl font-bold heading">F</div>
+        <span class="text-2xl font-bold heading">FulfillEdge</span>
+      </div>
+      <div class="hidden md:flex gap-8 font-medium">
+        <a href="#services" class="hover:text-orange-600">Services</a>
+        <a href="#process" class="hover:text-orange-600">How It Works</a>
+        <a href="#contact" class="hover:text-orange-600">Contact</a>
+      </div>
+      <!-- Get Started button (now opens modal) -->
+      <button id="navbarGetStarted" class="bg-orange-600 text-white px-6 py-3 rounded-full font-semibold hover:bg-orange-700 pulse-btn">
+        Get Started
+      </button>
+    </div>
+  </nav>
+
+  <!-- Hero section -->
+  <section class="hero-bg min-h-screen flex items-center text-white pt-24">
+    <div class="max-w-6xl mx-auto px-6" data-aos="fade-up">
+      <h1 class="text-5xl md:text-7xl font-bold heading leading-tight mb-6">
+        Reliable Global Fulfillment
+      </h1>
+      <p class="text-xl md:text-2xl max-w-3xl mb-10">
+        Storage • Picking • Packing • Shipping • Returns — handled professionally so you grow faster.
+      </p>
+      <div class="flex gap-5 flex-wrap">
+        <!-- Free Consultation button (opens modal) -->
+        <button id="freeConsultBtn" class="bg-orange-600 hover:bg-orange-700 px-10 py-4 rounded-xl text-lg font-semibold shadow-xl pulse-btn">
+          Free Consultation
+        </button>
+        <!-- Learn More button (scrolls to services) -->
+        <button id="learnMoreBtn" class="border-2 border-white hover:bg-white hover:text-gray-900 px-10 py-4 rounded-xl text-lg font-semibold">
+          Learn More
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services section -->
+  <section id="services" class="py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="text-center mb-16" data-aos="fade-up">
+        <h2 class="text-4xl md:text-5xl font-bold heading">Our Fulfillment Services</h2>
+      </div>
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        
+        <!-- card 1 - eCommerce fulfillment -->
+        <div class="rounded-2xl overflow-hidden shadow-lg card-hover bg-white" data-aos="fade-up">
+          <img src="https://images.pexels.com/photos/4481255/pexels-photo-4481255.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="Warehouse with parcels" class="w-full h-56 object-cover" loading="lazy">
+          <div class="p-8">
+            <h3 class="text-2xl font-bold heading mb-3">eCommerce Fulfillment</h3>
+            <p class="text-gray-600">Strategic warehouses with same-day processing.</p>
+          </div>
+        </div>
+
+        <!-- card 2 - pick, pack & ship -->
+        <div class="rounded-2xl overflow-hidden shadow-lg card-hover bg-white" data-aos="fade-up" data-aos-delay="100">
+          <img src="https://images.pexels.com/photos/5598281/pexels-photo-5598281.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="Packing cardboard boxes" class="w-full h-56 object-cover" loading="lazy">
+          <div class="p-8">
+            <h3 class="text-2xl font-bold heading mb-3">Pick, Pack & Ship</h3>
+            <p class="text-gray-600">Branded packaging and multi-carrier optimization.</p>
+          </div>
+        </div>
+
+        <!-- card 3 - returns management -->
+        <div class="rounded-2xl overflow-hidden shadow-lg card-hover bg-white" data-aos="fade-up" data-aos-delay="200">
+          <img src="https://images.pexels.com/photos/5598295/pexels-photo-5598295.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="Returned parcels" class="w-full h-56 object-cover" loading="lazy">
+          <div class="p-8">
+            <h3 class="text-2xl font-bold heading mb-3">Returns Management</h3>
+            <p class="text-gray-600">Efficient inspection and restocking process.</p>
+          </div>
+        </div>
+
+        <!-- card 4 - inventory & tracking -->
+        <div class="rounded-2xl overflow-hidden shadow-lg card-hover bg-white" data-aos="fade-up">
+          <img src="https://images.pexels.com/photos/5598287/pexels-photo-5598287.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="Barcode scanning" class="w-full h-56 object-cover" loading="lazy">
+          <div class="p-8">
+            <h3 class="text-2xl font-bold heading mb-3">Inventory & Tracking</h3>
+            <p class="text-gray-600">Real-time dashboard with 99.9% accuracy.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Process section -->
+  <section id="process" class="py-24 bg-gray-900 text-white">
+    <div class="max-w-6xl mx-auto px-6 text-center">
+      <h2 class="text-4xl md:text-5xl font-bold heading mb-16" data-aos="fade-up">Simple 4-Step Process</h2>
+      <div class="grid md:grid-cols-4 gap-10">
+        <div data-aos="fade-up" data-aos-delay="100">
+          <div class="text-6xl font-extrabold text-orange-500 mb-4">1</div>
+          <h3 class="text-2xl font-bold mb-3">Send Your Inventory</h3>
+          <p class="text-gray-400">Ship products to our secure warehouses.</p>
+        </div>
+        <div data-aos="fade-up" data-aos-delay="200">
+          <div class="text-6xl font-extrabold text-orange-500 mb-4">2</div>
+          <h3 class="text-2xl font-bold mb-3">We Store & Sync</h3>
+          <p class="text-gray-400">Instant stock visibility in your store.</p>
+        </div>
+        <div data-aos="fade-up" data-aos-delay="300">
+          <div class="text-6xl font-extrabold text-orange-500 mb-4">3</div>
+          <h3 class="text-2xl font-bold mb-3">Orders Processed</h3>
+          <p class="text-gray-400">Fast picking, packing & shipping.</p>
+        </div>
+        <div data-aos="fade-up" data-aos-delay="400">
+          <div class="text-6xl font-extrabold text-orange-500 mb-4">4</div>
+          <h3 class="text-2xl font-bold mb-3">Track & Scale</h3>
+          <p class="text-gray-400">Analytics to grow your business.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact / CTA section -->
+  <section id="contact" class="py-20 bg-gradient-to-r from-orange-600 to-orange-500 text-white text-center">
+    <div class="max-w-4xl mx-auto px-6" data-aos="fade-up">
+      <h2 class="text-4xl md:text-5xl font-bold heading mb-6">Get in Touch Today</h2>
+      <p class="text-xl mb-8">We're here to help scale your eCommerce business.</p>
+      
+      <div class="grid md:grid-cols-2 gap-8 max-w-3xl mx-auto text-left">
+        <div>
+          <h4 class="text-2xl font-bold mb-3">US Headquarters</h4>
+          <p>123 Logistics Way, Suite 400<br>San Francisco, CA 94105, USA</p>
+          <p class="mt-4">Email: hello@fulfilledge.com<br>Phone: +1 (415) 555-0199</p>
+        </div>
+        <div>
+          <h4 class="text-2xl font-bold mb-3">East Coast Office</h4>
+          <p>456 Fulfillment Blvd<br>New York, NY 10001, USA</p>
+          <p class="mt-4">Support: support@fulfilledge.com<br>Phone: +1 (212) 555-0288</p>
+        </div>
+      </div>
+
+      <!-- Request a Quote button (opens modal) -->
+      <button id="requestQuoteBtn" class="mt-12 bg-white text-orange-600 px-12 py-5 rounded-xl text-xl font-bold hover:bg-gray-100 shadow-2xl pulse-btn">
+        Request a Quote →
+      </button>
+    </div>
+  </section>
+
+  <!-- MODAL: Contact form (hidden by default) -->
+  <div id="quoteModal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-[100] items-center justify-center hidden" onclick="if(event.target===this) toggleModal()">
+    <div class="bg-white rounded-2xl max-w-lg w-full mx-4 p-8 relative shadow-2xl" onclick="event.stopPropagation()">
+      <!-- close button -->
+      <button onclick="toggleModal()" class="absolute top-4 right-4 text-gray-500 hover:text-gray-800 text-3xl leading-none">&times;</button>
+      
+      <h3 class="text-3xl font-bold heading text-gray-800 mb-2">Let's get started</h3>
+      <p class="text-gray-600 mb-6">Fill out the form and we’ll get back to you within 2 hours.</p>
+      
+      <form id="quoteForm" onsubmit="event.preventDefault(); alert('Thank you! We will contact you soon.'); toggleModal();">
+        <div class="mb-4">
+          <label class="block text-gray-700 font-medium mb-2">Full name *</label>
+          <input type="text" required class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-orange-400" placeholder="John Smith">
+        </div>
+        <div class="mb-4">
+          <label class="block text-gray-700 font-medium mb-2">Business email *</label>
+          <input type="email" required class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-orange-400" placeholder="john@yourstore.com">
+        </div>
+        <div class="mb-4">
+          <label class="block text-gray-700 font-medium mb-2">Phone number</label>
+          <input type="tel" class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-orange-400" placeholder="+1 (123) 456-7890">
+        </div>
+        <div class="mb-4">
+          <label class="block text-gray-700 font-medium mb-2">Monthly orders (approx.)</label>
+          <select class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-orange-400">
+            <option>&lt; 500</option>
+            <option>500 – 2,000</option>
+            <option>2,000 – 10,000</option>
+            <option>10,000+</option>
+          </select>
+        </div>
+        <div class="mb-6">
+          <label class="block text-gray-700 font-medium mb-2">Message / details</label>
+          <textarea rows="3" class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-orange-400" placeholder="Tell us about your products..."></textarea>
+        </div>
+        <button type="submit" class="w-full bg-orange-600 hover:bg-orange-700 text-white font-bold py-4 rounded-xl text-lg transition shadow-lg">
+          Send request
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // Initialize AOS
+    AOS.init({ duration: 800, once: true });
+
+    // Modal toggle function
+    function toggleModal() {
+      const modal = document.getElementById('quoteModal');
+      modal.classList.toggle('hidden');
+      modal.classList.toggle('flex');
+    }
+
+    // Attach event to all three main CTA buttons
+    document.getElementById('navbarGetStarted').addEventListener('click', toggleModal);
+    document.getElementById('freeConsultBtn').addEventListener('click', toggleModal);
+    document.getElementById('requestQuoteBtn').addEventListener('click', toggleModal);
+
+    // Attach event to "Learn More" button – smooth scroll to services
+    document.getElementById('learnMoreBtn').addEventListener('click', function() {
+      document.getElementById('services').scrollIntoView({ behavior: 'smooth' });
+    });
+
+    // Close modal with Escape key
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') {
+        const modal = document.getElementById('quoteModal');
+        if (!modal.classList.contains('hidden')) {
+          toggleModal();
+        }
+      }
+    });
+  </script>
+</body>
+</html>
